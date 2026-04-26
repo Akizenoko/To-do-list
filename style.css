@@ -78,6 +78,7 @@ body{
 }
 
 #AddTodo{
+    border-bottom: 2px solid white;
     color: rgb(242, 224, 255);
     padding: 20px 50px ;
     background-color: rgb(139, 99, 200);
@@ -100,6 +101,10 @@ body{
 #AddTodo button:hover{
     scale: 1.03;
     background-color: #57ffd5;
+}
+
+#TheList.hide{
+    visibility: hidden;
 }
 
 #InputDetails{
@@ -129,38 +134,88 @@ body{
 }
 
 #Objective i{
-    color: #6f00ff;
+    color: #ffffff;
     scale: 2;
 }
 
-#ObjectiveInnerdiv{
-    color: #f0c1ff;
-    border: 2px solid rgba(148, 85, 224, 0.787);
+.ObjectiveInnerdiv{
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.787);
     border-radius: 15px;
     width: 500px;
     padding: 30px;
-    background-color: #3b1b69;
+    background-image: linear-gradient(34deg, rgba(133, 0, 108, 0.333),rgba(71, 0, 137, 0.391));
+    background-color: #61359f;
     gap: 30px;
     display: flex;
     flex-direction: column;
-    font-size: 15px;
+    font-size: 17px;
 }
-#Removebtn{
+
+.Removebtn{
     font-weight: bolder;
     color: rgb(114, 0, 0);
     background-color: rgb(255, 149, 149);
     border: 2px solid rgb(62, 3, 3);
     border-radius: 10px;
-    width: 100px;
-    font-size: 12px;
+    width: 80px;
+    font-size: 10px;
     padding: 5px;
+    transition: all 0.2s ease-in-out;
 }
 
-#DetailsInner{
+.Removebtn:hover{
+    background-color: rgb(255, 52, 52);
+}
+
+.DetailsInner{
     gap: 20px;
     display: flex;
 }
 
-#ObjectiveInnerdiv input{
+.ObjectiveInnerdiv input[type="checkbox"]{
+    cursor: pointer;
+    background-color: red;
     scale: 2.5;
+}
+
+.ObjectiveInnerdiv input[type="checkbox"]:checked{
+    accent-color: rgb(155, 255, 172);
+    scale: 2.5;
+}
+
+#Finished{
+    visibility: hidden;
+    z-index: 0;
+}
+
+#Finished.FinishedShow{
+    visibility: visible;
+    gap: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+    padding: 10px;
+}
+
+.FinishedInnerdiv{
+    position: absolute;
+    top: 150px;
+    z-index: 2;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.787);
+    border-radius: 15px;
+    width: 500px;
+    padding: 30px;
+    background-image: linear-gradient(80deg, rgba(120, 255, 9, 0.765),rgba(38, 188, 21, 0.481));
+    gap: 30px;
+    display: flex;
+    font-size: 17px;
+    align-items: center;
+}
+
+.FinishedInnerdiv i{
+    color: #adffa6;
+    font-size: 60px;
 }
