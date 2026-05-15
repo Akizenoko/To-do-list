@@ -1,221 +1,284 @@
-*{
+* {
     font-family: "Poppins", sans-serif;
-    margin: 0%;
-    padding: 0%;
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
-body{
-    background-color: #27005b;
+:root {
+    --bg: #27005b;
+    --panel: rgba(80, 24, 141, 0.95);
+    --panel-strong: #4b1d7e;
+    --accent: #c86cff;
+    --accent-strong: #8f52ff;
+    --button: #9a8bef;
+    --button-hover: #b177ff;
+    --text: #f4e8ff;
+    --text-muted: #d3c4f5;
+    --success: #8dff8d;
+    --danger: #ff7b7b;
 }
 
-#MainTodoList{
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #511fd6 0%, #27005b 55%);
+    color: var(--text);
 }
 
-#Header{
-    font-weight: bolder;
-    color: rgb(117, 49, 254);
-    border-bottom: 1px solid white;
-    font-size: 15px;
-    background-color: rgb(223, 206, 255);
-    gap: 10px;
-    padding: 20px;
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.08), transparent 25%),
+        radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.05), transparent 20%);
+    pointer-events: none;
+}
+
+#MainTodoList {
+    width: min(1100px, calc(100% - 32px));
+    margin: 32px auto;
+    padding: 24px;
+}
+
+#Header {
     display: flex;
-    justify-content: center;
     align-items: center;
-    align-content: center;
+    gap: 18px;
+    padding: 24px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.08));
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.2);
 }
 
-#Header i{
-    font-size: 35px;
+#Header i {
+    font-size: 42px;
+    color: var(--accent);
 }
 
-#TopSelections{
-    background-color: rgb(154, 141, 239);
-    padding: 10px;
-    gap: 5px;
+#Header h1 {
+    font-size: clamp(2rem, 2.5vw, 2.6rem);
+}
+
+#Header p {
+    margin-top: 8px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+#TopSelections {
+    margin-top: 18px;
     display: flex;
-    justify-content: center;
-    align-items: center;
-    align-content: center;
-    border-bottom: 1px solid white;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
-#TopSelections button{
-    border: 2.1px solid rgb(47, 38, 84);
-    font-weight: bolder;
-    color: rgb(255, 255, 255);
-    background-color: rgb(146, 110, 203);
-    font-size: 9px;
-    border-radius: 10px;
-    width: 100px;
-    padding: 10px 5px 10px 5px;
-    transition: all 0.2s ease-in-out;
-}
-
-#TopSelections button:hover{
-    scale: 1.02;
-    font-weight: bolder;
-    background-color: rgb(193, 138, 239);
-}
-
-#AddListbtn{
-    color: #093b1d !important;
-    background-color: #caffc5 !important;
-}
-
-#AddListbtn:hover{
-    background-color: #59ff4a !important;
-}
-
-#AddListbtn.CancelActive{
-    color: white !important;
-    background-color: #e66161 !important;
-}
-
-#AddListbtn.CancelActive:hover{
-    background-color: #fc1717 !important;
-}
-
-#AddTodo{
-    border-bottom: 2px solid white;
-    color: rgb(242, 224, 255);
-    padding: 20px 50px ;
-    background-color: rgb(139, 99, 200);
-    gap: 10px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-#AddTodo button{
-    border: 2px solid rgb(0, 0, 0);
-    font-weight: bolder;
-    background-color: #bbffee;
-    border-radius: 10px;
-    width: 100px;
-    padding: 8px;
-    transition: all 0.2s ease-in-out;
-}
-
-#AddTodo button:hover{
-    scale: 1.03;
-    background-color: #57ffd5;
-}
-
-#TheList.hide{
-    visibility: hidden;
-}
-
-#InputDetails{
-    font-weight: bolder;
-    gap: 10px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-#InputDetails textarea{
-    border: 2px solid rgb(255, 255, 255);
-    color: #f3ceff;
-    background-color: rgb(89, 44, 167);
-    border-radius: 10px;
-    height: 100px;
-    padding: 15px;
-}
-
-#Objective{
-    gap: 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    align-content: center;
-    padding: 10px;
-}
-
-#Objective i{
-    color: #ffffff;
-    scale: 2;
-}
-
-.ObjectiveInnerdiv{
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.787);
-    border-radius: 15px;
-    width: 500px;
-    padding: 30px;
-    background-image: linear-gradient(34deg, rgba(133, 0, 108, 0.333),rgba(71, 0, 137, 0.391));
-    background-color: #61359f;
-    gap: 30px;
-    display: flex;
-    flex-direction: column;
-    font-size: 17px;
-}
-
-.Removebtn{
-    font-weight: bolder;
-    color: rgb(114, 0, 0);
-    background-color: rgb(255, 149, 149);
-    border: 2px solid rgb(62, 3, 3);
-    border-radius: 10px;
-    width: 80px;
-    font-size: 10px;
-    padding: 5px;
-    transition: all 0.2s ease-in-out;
-}
-
-.Removebtn:hover{
-    background-color: rgb(255, 52, 52);
-}
-
-.DetailsInner{
-    gap: 20px;
-    display: flex;
-}
-
-.ObjectiveInnerdiv input[type="checkbox"]{
+#TopSelections button {
+    border: none;
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    background: var(--button);
+    color: var(--text);
     cursor: pointer;
-    background-color: red;
-    scale: 2.5;
+    transition: transform 0.2s ease, background 0.2s ease;
 }
 
-.ObjectiveInnerdiv input[type="checkbox"]:checked{
-    accent-color: rgb(155, 255, 172);
-    scale: 2.5;
+#TopSelections button:hover,
+#TopSelections button:focus-visible {
+    transform: translateY(-1px);
+    background: var(--button-hover);
 }
 
-#Finished{
-    visibility: hidden;
-    z-index: 0;
+#AddListbtn {
+    color: #1f4021;
+    background: #caffc5;
 }
 
-#Finished.FinishedShow{
-    visibility: visible;
-    gap: 20px;
+#AddListbtn:hover {
+    background: #95ff86;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#AddPanel {
+    margin-top: 22px;
+    padding: 24px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+}
+
+#InputDetails {
+    display: grid;
+    gap: 12px;
+}
+
+#InputDetails label {
+    font-weight: 600;
+    color: var(--text);
+}
+
+#InputDetails textarea {
+    width: 100%;
+    min-height: 120px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(43, 16, 92, 0.95);
+    color: var(--text);
+    padding: 18px;
+    font-size: 1rem;
+    resize: vertical;
+}
+
+.FormActions {
+    margin-top: 18px;
     display: flex;
-    justify-content: center;
-    align-items: center;
-    align-content: center;
-    padding: 10px;
+    gap: 12px;
+    flex-wrap: wrap;
 }
 
-.FinishedInnerdiv{
-    position: absolute;
-    top: 150px;
-    z-index: 2;
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.787);
-    border-radius: 15px;
-    width: 500px;
-    padding: 30px;
-    background-image: linear-gradient(80deg, rgba(120, 255, 9, 0.765),rgba(38, 188, 21, 0.481));
-    gap: 30px;
+#ConfirmAdd,
+#CancelAdd {
+    border: none;
+    border-radius: 14px;
+    padding: 14px 22px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#ConfirmAdd {
+    background: #caffc5;
+    color: #093b1d;
+}
+
+#ConfirmAdd:hover {
+    background: #95ff86;
+}
+
+.cancel-btn {
+    background: #ff7b8d;
+    color: white;
+}
+
+.cancel-btn:hover {
+    background: #ff4e6e;
+}
+
+#Lists {
+    display: grid;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.list-panel {
+    padding: 22px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.list-panel h2 {
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    color: var(--text);
+}
+
+.list-items {
     display: flex;
-    font-size: 17px;
-    align-items: center;
+    flex-direction: column;
+    gap: 16px;
 }
 
-.FinishedInnerdiv i{
-    color: #adffa6;
-    font-size: 60px;
+.Objective,
+.FinishedItem {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 16px;
+    align-items: center;
+    padding: 18px 20px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(111, 24, 149, 0.85), rgba(79, 19, 119, 0.92));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.Objective i,
+.FinishedItem i {
+    font-size: 22px;
+    color: var(--accent);
+}
+
+.DetailsInner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.Details {
+    color: var(--text);
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.Objective input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    accent-color: var(--success);
+    cursor: pointer;
+}
+
+.Removebtn,
+.FinishedRemoveBtn {
+    border: none;
+    border-radius: 14px;
+    padding: 12px 16px;
+    background: #ff7b7b;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.Removebtn:hover,
+.FinishedRemoveBtn:hover {
+    background: #ff4a4a;
+}
+
+.FinishedItem {
+    background: linear-gradient(135deg, rgba(68, 200, 95, 0.16), rgba(55, 186, 125, 0.18));
+    color: var(--text);
+}
+
+.FinishedItem i {
+    font-size: 24px;
+    color: var(--success);
+}
+
+.fade-out {
+    opacity: 0.25;
+    transform: translateX(10px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+@media (min-width: 900px) {
+    #Lists {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 620px) {
+    #TopSelections,
+    .FormActions {
+        flex-direction: column;
+    }
+
+    .Objective,
+    .FinishedItem {
+        grid-template-columns: 1fr;
+        text-align: left;
+    }
 }
